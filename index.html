@@ -121,7 +121,7 @@ const GG_URL = 'https://cznvthqnjgwuzjibllam.supabase.co';
 const GG_KEY = 'sb_publishable_JS2-BNlX1ggtf2-iijXRLA_XtGS9pUS';
 const GG_CONFIGURED = /^https:\/\/[a-z0-9]+\.supabase\.co$/.test(GG_URL) && !GG_URL.includes('SEU-PROJETO') && !GG_KEY.startsWith('SUA_');
 const GG = GG_CONFIGURED && window.supabase ? window.supabase.createClient(GG_URL, GG_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}) : null;
-function edgeURL(route){return GG_URL+'/functions/v1/guarani?route='+encodeURIComponent(route)}
+function edgeURL(route){return GG_URL+'/functions/v1/index?route='+encodeURIComponent(route)}
 async function loginDiscord(){if(!GG)throw Error('Configure a URL e a chave pública do Supabase no HTML.');const {error}=await GG.auth.signInWithOAuth({provider:'discord',options:{redirectTo:location.origin+location.pathname}});if(error)throw error;}
 </script><script>'use strict';
 const $=s=>document.querySelector(s), el=(tag,txt,cls)=>{const n=document.createElement(tag);if(txt!=null)n.textContent=txt;if(cls)n.className=cls;return n};let state={user:null,notices:[],applications:[]},timer;
